@@ -1,14 +1,10 @@
-import platform
-import socket
-import psutil
-import time
-import getpass
-from datetime import timedelta
+import platform, socket, psutil, time, getpass
+from utils.time_utils import format_seconds
 
 def get_system_info():
 
     uptime_sec = time.time() - psutil.boot_time()
-    uptime = str(timedelta(seconds=int(uptime_sec)))
+    uptime = format_seconds(uptime_sec)
 
     system_info={
         "hostname": socket.gethostname(),

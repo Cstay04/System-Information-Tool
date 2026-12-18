@@ -1,9 +1,11 @@
 from collectors.system import get_system_info
-import json
+from collectors.cpu import *
+from utils.display_utils import display_json
+
 
 def main():
-    system_info = get_system_info()
-    print(json.dumps(system_info,indent=4))
+    display_json(get_system_info())
+    display_json(get_all_cpu_info())
 
 
 if __name__ == "__main__":
