@@ -3,4 +3,4 @@ venv/
 
 .env
 
-__pycahce__/
+**/__pycache__/
