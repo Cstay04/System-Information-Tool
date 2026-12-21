@@ -7,7 +7,7 @@ def get_cpu_info():
     cpu_details = cpuinfo.get_cpu_info()
 
     cpu_info = {
-        "processors": cpu_details.get("brand_raw"),
+        "name": cpu_details.get("brand_raw"),
         "vendor": cpu_details.get("vendor_id_raw"),
         "architecture": cpu_details.get("arch"),
         "bits": cpu_details.get("bits"),
@@ -28,7 +28,7 @@ def get_cpu_frequency():
 
     cpu_frequency = {
         "current_mhz": frequency.current if frequency else None,
-        "min_mhz": frequency.min if frequency else None,
+        "min_mhz": frequency.min if frequency and frequency.min > 0 else None,
         "max_mhz": frequency.max if frequency else None,
     }
 
@@ -89,7 +89,7 @@ def get_cpu_load():
 def get_all_cpu_info():
 
     cpu = {
-        "info": get_cpu_info(),
+        "processor": get_cpu_info(),
         "frequency" : get_cpu_frequency(),
         "usage" : get_cpu_usage(),
         "statistics" : get_cpu_stats(),
