@@ -80,13 +80,3 @@ collectors/              System information collectors
 utils/                   Formatting and JSON output helpers
 requirements.txt         Python dependencies
 ```
-
-## Privacy
-
-The generated report can include the computer name, username, network addresses,
-MAC addresses, disk layout, and Windows domain/workgroup details. Review the
-output before sharing it.
-
-## License
-
-Add a license if you intend to distribute or allow reuse of this project.
